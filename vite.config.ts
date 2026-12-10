@@ -39,6 +39,14 @@ export default defineConfig({
       }
     })
   ],
+  server: {
+    proxy: {
+      "/api/v1": {
+        target: "https://waslaapp.runasp.net",
+        changeOrigin: true
+      }
+    }
+  },
   resolve: {
     alias: {
       "@": fileURLToPath(new URL("./src", import.meta.url))
