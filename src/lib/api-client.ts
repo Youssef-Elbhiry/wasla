@@ -18,7 +18,19 @@ interface RetryableRequest extends InternalAxiosRequestConfig {
   skipAuthRefresh?: boolean;
 }
 
-const baseURL = import.meta.env.VITE_API_URL || "/api/v1";
+function getApiBaseUrl(): string {
+  const configuredUrl = import.meta.env.VITE_API_URL?.trim();
+
+  // In deployment, keep API traffic on the frontend origin. Vercel and Vite
+  // proxy same-origin /api/v1 requests to the backend, avoiding browser CORS.
+  if (configuredUrl?.startsWith("/")) {
+    return configuredUrl.replace(/\/+$/, "");
+  }
+
+  return "/api/v1";
+}
+
+const baseURL = getApiBaseUrl();
 
 export const apiClient = axios.create({
   baseURL,
