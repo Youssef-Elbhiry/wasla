@@ -18,7 +18,7 @@ export function useCustomerBookings() {
     queryKey: customerBookingsQueryKey,
     queryFn: getCustomerBookings,
     retry: false,
-    refetchOnMount: false,
+    refetchOnMount: true,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false
   });

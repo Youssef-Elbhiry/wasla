@@ -101,7 +101,7 @@ export function CustomerBookPage() {
     try {
       await createBooking.mutateAsync(request);
       toast.success("تم إرسال طلب الحجز بنجاح.");
-      navigate("/home", { replace: true });
+      navigate("/home/bookings", { replace: true });
     } catch (error) {
       toast.error(
         getApiErrorMessage(error, "تعذر إنشاء الحجز. حاول مرة أخرى.")

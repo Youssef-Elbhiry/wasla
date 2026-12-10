@@ -9,6 +9,7 @@ import { AuthFrame } from "@/features/auth/components/auth-frame";
 import { useAuth } from "@/features/auth/auth-context";
 import { registerSchema, type RegisterFormValues } from "@/features/auth/auth.schemas";
 import { getRoleHome } from "@/lib/auth-storage";
+import { getApiErrorMessage } from "@/lib/api-error-message";
 
 export function RegisterPage() {
   const { register: registerAccount } = useAuth();
@@ -29,8 +30,10 @@ export function RegisterPage() {
       if (response.role !== "Admin") {
         navigate(getRoleHome(response.role), { replace: true });
       }
-    } catch {
-      setFormError("تعذر إنشاء الحساب. تحقق من البيانات وحاول مرة أخرى.");
+    } catch (error) {
+      setFormError(
+        getApiErrorMessage(error, "تعذر إنشاء الحساب. تحقق من البيانات وحاول مرة أخرى.")
+      );
     } finally {
       setSubmitting(false);
     }
