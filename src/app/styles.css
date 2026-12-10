@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: "Cairo", Tahoma, Arial, sans-serif;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --background: 150 20% 98%;
+  --foreground: 169 34% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 169 34% 13%;
+  --primary: 174 77% 26%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 155 26% 93%;
+  --secondary-foreground: 169 34% 18%;
+  --muted: 150 16% 94%;
+  --muted-foreground: 160 8% 43%;
+  --accent: 24 78% 72%;
+  --accent-foreground: 169 34% 13%;
+  --destructive: 0 68% 47%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 155 13% 87%;
+  --input: 155 13% 87%;
+  --ring: 174 77% 26%;
+  --radius: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: hsl(var(--background));
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+}
